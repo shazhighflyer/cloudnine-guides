@@ -78,7 +78,7 @@ for p, s in parsed.items(): print("   ", os.path.relpath(p, ROOT), "|", len(s.ti
 print("\n== Listing links carry utm tags")
 for p, s in parsed.items():
     for h in s.links:
-        if re.match(r"https://www\.etsy\.com/", h):
+        if re.match(r"https://www\.etsy\.com/(uk/)?(listing|shop)/", h):
             ok = "utm_source=guides&utm_medium=site&utm_campaign=" in h; fail += not ok
             print("  %-4s %s -> %s" % ("OK" if ok else "FAIL", os.path.relpath(p, ROOT), h))
 if "--external" in sys.argv:

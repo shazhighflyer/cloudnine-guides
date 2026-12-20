@@ -18,6 +18,17 @@ def utm(url, slug):
     return "%s?utm_source=guides&utm_medium=site&utm_campaign=%s" % (url, slug or "home")
 
 
+def cta_html(p):
+    c = p["cta"]
+    u = e(utm(c["url"], p["slug"]))
+    if "md" in c:  # C78 closing sentence: its markdown link points at the utm URL
+        import re
+        t = e(c["md"], quote=False)
+        t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: '<a href="%s" rel="noopener">%s</a>' % (u, m.group(1)), t)
+        return "<p>%s</p>" % t
+    return '<p>%s</p><a class="btn" href="%s" rel="noopener">%s</a>' % (e(c["text"]), u, e(c["label"]))
+
+
 def render(p):
     pre = "" if p["path"] == "" else "../"
     canon = BASE + p["path"]
@@ -28,7 +39,8 @@ def render(p):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
     faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (e(q), e(a)) for q, a in p["faq"])
-    src_html = "".join('<li><a href="%s" rel="noopener">%s</a></li>' % (e(u), e(t)) for t, u in p["sources"])
+    src_html = "".join(('<li><a href="%s" rel="noopener">%s</a>%s</li>' % (e(x[1]), e(x[0]), e(x[2])) if x[0] else "<li>%s</li>" % e(x[2]))
+                       for x in (s3 if len(s3) == 3 else (s3[0], s3[1], "") for s3 in p["sources"]))
     c = p["cta"]
     scripts = "".join('<script src="%sassets/%s" defer></script>' % (pre, s) for s in p.get("scripts", []))
     return """<!doctype html>
@@ -51,14 +63,14 @@ def render(p):
 <script type="application/ld+json">%(ld)s</script>
 </head>
 <body>
-<!-- Build's draft copy, to be replaced by Codex 2's C78 copy (see content/%(slugfile)s). Facts verified against gov.uk and the studio taster file on 20/12/2026. -->
+<!-- Copy: C78 (content/%(slugfile)s). Facts checked against gov.uk and the studio taster file on 20/12/2026. -->
 <header class="site"><div class="wrap"><a class="brand" href="%(home)s">Cloud Nine Paper Studio</a><nav aria-label="Guides">%(nav)s</nav></div></header>
 <main class="wrap">
 <h1>%(h1)s</h1>
 <p class="answer">%(answer)s</p>
 <p class="meta">Last checked %(checked)s. Information only, not tax advice.</p>
 %(body)s
-<div class="cta"><p>%(ctatext)s</p><a class="btn" href="%(ctaurl)s" rel="noopener">%(ctalabel)s</a></div>
+<div class="cta">%(cta)s</div>
 <h2>Frequently asked questions</h2>
 %(faq)s
 <h2>Sources</h2>
@@ -69,14 +81,14 @@ def render(p):
 </body>
 </html>
 """ % dict(title=e(p["title"]), desc=e(p["description"]), canon=canon, pre=pre, ld=json.dumps(faq_ld, ensure_ascii=False),
-           slugfile=os.path.basename(p["_file"]), home=pre or "./", nav=nav, h1=e(p["h1"]), answer=e(p["answer"]),
-           checked=CHECKED, body=p["body"], ctatext=e(c["text"]), ctaurl=e(utm(c["url"], p["slug"])), ctalabel=e(c["label"]),
+           slugfile=p["_file"], home=pre or "./", nav=nav, h1=e(p["h1"]), answer=e(p["answer"]),
+           checked=CHECKED, body=p["body"], cta=cta_html(p),
            faq=faq_html, src=src_html, scripts=scripts)
 
 
 files = {"home": HOME, "mileage": MILEAGE, "fees": FEES, "sa": SA, "nospend": NOSPEND}
 for k, p in files.items():
-    p["_file"] = k + ".py"
+    p["_file"] = {"home": "home.py", "mileage": "guide1.md", "fees": "guide2.md", "sa": "guide3.md", "nospend": "guide4.md"}[k]
     out = os.path.join(ROOT, p["path"], "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8", newline="\n").write(render(p))
