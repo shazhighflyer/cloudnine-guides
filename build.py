@@ -1,0 +1,109 @@
+"""Static build: content/*.py -> HTML pages, sitemap.xml, robots.txt, 404.html. Run: py -3.12 build.py"""
+import html, json, sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "content"))
+from home import PAGE as HOME
+from mileage import PAGE as MILEAGE
+from fees import PAGE as FEES
+from sa import PAGE as SA
+from nospend import PAGE as NOSPEND
+
+BASE = "https://shazhighflyer.github.io/cloudnine-guides/"
+CHECKED = "20/12/2026"
+PAGES = [HOME, MILEAGE, FEES, SA, NOSPEND]
+ROOT = os.path.dirname(os.path.abspath(__file__))
+e = html.escape
+
+
+def utm(url, slug):
+    return "%s?utm_source=guides&utm_medium=site&utm_campaign=%s" % (url, slug or "home")
+
+
+def render(p):
+    pre = "" if p["path"] == "" else "../"
+    canon = BASE + p["path"]
+    if pre == "":
+        nav = "".join('<a href="%s">%s</a>' % (q["path"] or "./", e(q["nav"])) for q in PAGES if q is not p)
+    else:
+        nav = "".join('<a href="%s">%s</a>' % (pre + q["path"], e(q["nav"])) for q in PAGES if q is not p)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
+    faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (e(q), e(a)) for q, a in p["faq"])
+    src_html = "".join('<li><a href="%s" rel="noopener">%s</a></li>' % (e(u), e(t)) for t, u in p["sources"])
+    c = p["cta"]
+    scripts = "".join('<script src="%sassets/%s" defer></script>' % (pre, s) for s in p.get("scripts", []))
+    return """<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(title)s</title>
+<meta name="description" content="%(desc)s">
+<link rel="canonical" href="%(canon)s">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cloud Nine Paper Studio guides">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:url" content="%(canon)s">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#D7DFCF">
+<link rel="stylesheet" href="%(pre)sassets/style.css">
+<script type="application/ld+json">%(ld)s</script>
+</head>
+<body>
+<!-- Build's draft copy, to be replaced by Codex 2's C78 copy (see content/%(slugfile)s). Facts verified against gov.uk and the studio taster file on 20/12/2026. -->
+<header class="site"><div class="wrap"><a class="brand" href="%(home)s">Cloud Nine Paper Studio</a><nav aria-label="Guides">%(nav)s</nav></div></header>
+<main class="wrap">
+<h1>%(h1)s</h1>
+<p class="answer">%(answer)s</p>
+<p class="meta">Last checked %(checked)s. Information only, not tax advice.</p>
+%(body)s
+<div class="cta"><p>%(ctatext)s</p><a class="btn" href="%(ctaurl)s" rel="noopener">%(ctalabel)s</a></div>
+<h2>Frequently asked questions</h2>
+%(faq)s
+<h2>Sources</h2>
+<ul>%(src)s</ul>
+</main>
+<footer class="site"><div class="wrap"><p>Information only, not tax advice. Last checked %(checked)s. Rates and rules can change, so check the sources above.</p><p>Cloud Nine Paper Studio, UK. Not affiliated with Etsy, GOV.UK or HMRC.</p></div></footer>
+%(scripts)s
+</body>
+</html>
+""" % dict(title=e(p["title"]), desc=e(p["description"]), canon=canon, pre=pre, ld=json.dumps(faq_ld, ensure_ascii=False),
+           slugfile=os.path.basename(p["_file"]), home=pre or "./", nav=nav, h1=e(p["h1"]), answer=e(p["answer"]),
+           checked=CHECKED, body=p["body"], ctatext=e(c["text"]), ctaurl=e(utm(c["url"], p["slug"])), ctalabel=e(c["label"]),
+           faq=faq_html, src=src_html, scripts=scripts)
+
+
+files = {"home": HOME, "mileage": MILEAGE, "fees": FEES, "sa": SA, "nospend": NOSPEND}
+for k, p in files.items():
+    p["_file"] = k + ".py"
+    out = os.path.join(ROOT, p["path"], "index.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w", encoding="utf-8", newline="\n").write(render(p))
+
+# 404 (absolute paths because it can be served from any depth)
+open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8", newline="\n").write("""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Cloud Nine Paper Studio guides</title>
+<meta name="description" content="That page could not be found. Go back to the Cloud Nine Paper Studio guides.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/cloudnine-guides/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/cloudnine-guides/">Cloud Nine Paper Studio</a></div></header>
+<main class="wrap"><h1>Page not found</h1><p class="answer">That page does not exist. Try the guides on the home page.</p><p><a class="btn" href="/cloudnine-guides/">Go to the guides</a></p></main>
+<footer class="site"><div class="wrap"><p>Information only, not tax advice.</p></div></footer>
+</body>
+</html>
+""")
+
+urls = "".join("<url><loc>%s</loc><lastmod>2026-12-20</lastmod></url>\n" % (BASE + p["path"]) for p in PAGES)
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n").write(
+    "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % BASE)
+open(os.path.join(ROOT, ".nojekyll"), "w").write("")
+print("built", len(PAGES), "pages")

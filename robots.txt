@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shazhighflyer.github.io/cloudnine-guides/sitemap.xml
