@@ -1,10 +1,9 @@
-# Copy: C78 Guide 2 (content/guide2.md, verbatim). The taster placeholder box is Build's addition.
+# Guide 2 and its signed-out verified taster link.
 from _c78 import load
 _d = load("guide2.md")
 _taster = """
 <h2>Free fee check spreadsheet</h2>
-<!-- TASTER-LINK-PLACEHOLDER: replace the span below with a link to the free taster copy on 26/12/2026 -->
-<p><span class="placeholder" data-href="TASTER-LINK-PLACEHOLDER">Free fee check spreadsheet: link coming 26/12/2026</span></p>
+<p><a href="https://docs.google.com/spreadsheets/d/19-U1AftGakchtz1H4LK_GRFM3Brhrgwsou6deGwCDCA/copy" rel="noopener">Make a copy of the free fee check spreadsheet</a>. Sign in to Google to save your copy.</p>
 """
 PAGE = dict(
     slug="etsy-fees-uk", path="etsy-fees-uk/", nav="Etsy fees",

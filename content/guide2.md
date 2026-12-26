@@ -1,51 +1,54 @@
 - Search phrase · etsy fees spreadsheet uk · supplied R2-AC Q4
 - H1 · How Etsy fees work for UK sellers
 - HTML title · Etsy fees UK: read your order costs
-- Meta description · Learn which Etsy fees to look for and how to read a fictional £12 sale with £2 in modelled fees, including the VAT assumption.
+- Meta description · See where to find Etsy fees on your statement and how to subtract actual fees, item costs and postage from one sale.
 
-UK Etsy sellers can see listing, transaction and payment processing fees, plus other charges depending on the order and account. In our fictional taster, a £12 sale minus £2.00 in modelled fees leaves £10.00 before other costs. The example assumes 20% VAT on seller fees and illustrates the calculation rather than predicting a payout.
+To see what’s left from an Etsy sale, start with the sale proceeds and subtract your item and packaging costs, postage and the actual fees shown on your Etsy statement. The free fee check spreadsheet does that subtraction for one sale. It uses the figures you enter and leaves fee and VAT calculations to Etsy.
+
 ### Read the order and the fee lines separately
 
-1. **Start with one order.** Write down the price used in your own model. Keep the amount the buyer paid in a separate field if that figure includes buyer VAT. A buyer-facing checkout total and the seller’s proceeds describe different things.
-2. **Check Etsy’s fee labels.** The Etsy policy describes listing and renewal fees, transaction fees, payment processing, Regulatory Operating fees where applicable and optional charges such as ads. Look at your Payment account for the lines associated with the example order. Copy the labels as shown so you can compare them against the policy.
-3. **Record VAT on seller fees separately.** The taster models VAT at 20% on its fee lines. When reading an actual statement, use the amount Etsy shows for your account. A line that already includes VAT should only be counted once.
-4. **Keep other costs in their own column.** If a sale has an attributable fee and you also pay for software or production, record those costs separately. That lets you compare what is left after Etsy fees with what is left after your own costs.
+1. **Start with one order.** Write down the sale proceeds for the order. Keep your starting amount separate from any payout that combines several orders. Note the order reference so you can match entries later.
+2. **Find the fees on your statement.** Compare the labels in Etsy’s Payment account with the fee policy. Listing, transaction and payment processing charges can appear separately. Use figures that belong to the order and mark anything you still need to match.
+3. **Read the VAT entries before adding up fees.** Use what Etsy shows for your account. If an amount already includes VAT, count it once. The free sheet has one actual-fees input and makes no VAT assumption.
+4. **Enter item costs and postage separately.** Put the item and packaging cost on one line and postage paid on another. This makes it easier to see which figure changed on a later order.
 
 ### Worked fictional example
 
-The taster uses a £12 sale and £2.00 in fees under its assumptions. The £2.00 already includes the model’s 20% VAT-on-fees assumption. Subtract the £2.00 once. There is no separate deduction from the £10.00 for VAT in this illustration.
+Sam enters a sale of £12.00 and copies £1.45 in actual fees from a fictional statement. Item and packaging costs are £1.20 and postage is £2.85.
 
-| Line | Fictional amount | What it represents |
-|---|---:|---|
-| Sale | £12.00 | Starting figure used in the taster |
-| Modelled Etsy fees | £2.00 | Combined example deduction |
-| Left after modelled fees | £10.00 | £12.00 minus £2.00, before other costs |
+| Line | Fictional amount |
+|---|---:|
+| Sale proceeds | £12.00 |
+| Item and packaging costs | £1.20 |
+| Postage paid | £2.85 |
+| Actual fees entered | £1.45 |
+| Left from this sale | £6.50 |
 
-Try the same layout with an actual statement. Mark each line as associated with the order, charged separately, or still to be matched. If your figure differs from the taster, compare the fee types and the bases used to calculate them before changing any spreadsheet assumption. Keep the statement beside the worksheet to make the next reconciliation easier.
+The calculation is £12.00 − £1.20 − £2.85 − £1.45 = £6.50. The sheet subtracts the fees Sam typed. It does not estimate them. The £6.50 is what’s left after these inputs, before any costs Sam left out.
 
 ### FAQs
 
-**Will a £12 sale always leave £10?**
+**Does the free sheet tell me what Etsy will charge?**
 
-No. The figures are a fictional taster scenario. Actual fees depend on the order and account.
+No. Enter the actual fees shown on your statement. The sheet subtracts them along with the other costs you entered.
 
 **Where do I see my actual fee lines?**
 
-Read the Payment account in Shop Manager and compare its labels with Etsy’s fee guidance.
+Read your Payment account in Shop Manager and compare its labels with Etsy’s fee guidance.
 
 **Is buyer VAT the same as VAT on seller fees?**
 
 They appear in different parts of the transaction. Etsy explains digital buyer VAT and seller-fee VAT separately.
 
-**Does £10 represent profit?**
+**Will the amount left match my payout?**
 
-It is the amount after the modelled Etsy fees. The example leaves any other business costs out.
+It shows what remains from one sale after the entries you made. A payout can include several orders or other entries.
 
 ### Sources
 
 - [Etsy Fees & Payments Policy](https://www.etsy.com/uk/legal/fees/) · checked 20 December 2026.
 - [Etsy Fee Basics](https://help.etsy.com/hc/en-gb/articles/360035902374-Etsy-Fee-Basics) · checked 20 December 2026.
 - [Etsy digital VAT](https://help.etsy.com/hc/en-gb/articles/115015587567-How-VAT-Works-on-Digital-Items) · checked 20 December 2026.
-- The taster figures and 20% model assumption were supplied in the C78 brief.
+- Free fee check sheet inputs and fictional example · checked 26 December 2026.
 
-If you’d like to compare fee scenarios in a worksheet, see the [UK Etsy Fees & Profit Calculator](https://www.etsy.com/listing/4621031421) on Etsy.
+If you’d like a worksheet to compare fee scenarios, see the [UK Etsy Fees & Profit Calculator](https://www.etsy.com/listing/4621031421) on Etsy.
