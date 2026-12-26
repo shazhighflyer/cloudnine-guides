@@ -45,7 +45,8 @@ Use a cue column on each page. Give each page a clear topic so you can find the 
 
 ### Sources
 
-- [Cornell University Learning Strategies Center: The Cornell Note-taking System](https://lsc.cornell.edu/notes.html) · checked 26 December 2026.
+- [Cornell University Learning Strategies Center: The Cornell Note-taking System](https://lsc.cornell.edu/notes.html) · covers the two columns and review steps. Checked 26 December 2026.
+- [Cornell University: Take Note](https://alumni.cornell.edu/cornellians/cornell-notes/) · describes the summary section across the bottom. Checked 26 December 2026.
 - The class survey and its figures are fictional.
 
 If you’d like a reusable page layout, see the [Cornell Notes Notebook](https://www.etsy.com/uk/listing/4620713286) on Etsy.

@@ -9,7 +9,7 @@ from nospend import PAGE as NOSPEND
 from new_guides import PAGES as NEW_GUIDES
 
 BASE = "https://shazhighflyer.github.io/cloudnine-guides/"
-CHECKED = "20/12/2026"
+CHECKED = "26/12/2026"
 PAGES = [HOME, MILEAGE, FEES, SA, NOSPEND, *NEW_GUIDES]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
@@ -42,7 +42,14 @@ def render(p):
     faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (e(q), e(a)) for q, a in p["faq"])
     src_html = "".join(('<li><a href="%s" rel="noopener">%s</a>%s</li>' % (e(x[1]), e(x[0]), e(x[2])) if x[0] else "<li>%s</li>" % e(x[2]))
                        for x in (s3 if len(s3) == 3 else (s3[0], s3[1], "") for s3 in p["sources"]))
-    c = p["cta"]
+    tax_guide = p["slug"] in {"uk-mileage-rate-2026-27", "self-assessment-deadline-2027",
+                            "etsy-fees-uk", "longer-commute-for-more-money-uk"}
+    if tax_guide:
+        disclaimer = "Information only, not tax advice."
+        footer = disclaimer + " Rates and rules can change. Check the sources above."
+    else:
+        disclaimer = "Information only."
+        footer = disclaimer if not p["slug"] else disclaimer + " The example is fictional."
     scripts = "".join('<script src="%sassets/%s" defer></script>' % (pre, s) for s in p.get("scripts", []))
     if p.get("checked"):
         copy_note = "<!-- Copy: content/%s. Sources are listed below. -->" % p["_file"]
@@ -73,7 +80,7 @@ def render(p):
 <main class="wrap">
 <h1>%(h1)s</h1>
 <p class="answer">%(answer)s</p>
-<p class="meta">Last checked %(checked)s. Information only, not tax advice.</p>
+<p class="meta">Last checked %(checked)s. %(disclaimer)s</p>
 %(body)s
 <div class="cta">%(cta)s</div>
 <h2>Frequently asked questions</h2>
@@ -81,13 +88,13 @@ def render(p):
 <h2>Sources</h2>
 <ul>%(src)s</ul>
 </main>
-<footer class="site"><div class="wrap"><p>Information only, not tax advice. Last checked %(checked)s. Rates and rules can change, so check the sources above.</p><p>Cloud Nine Paper Studio, UK. Not affiliated with Etsy, GOV.UK or HMRC.</p></div></footer>
+<footer class="site"><div class="wrap"><p>%(footer)s Last checked %(checked)s.</p><p>Cloud Nine Paper Studio, UK. Not affiliated with Etsy, GOV.UK or HMRC.</p></div></footer>
 %(scripts)s
 </body>
 </html>
 """ % dict(title=e(p["title"]), desc=e(p["description"]), canon=canon, pre=pre, ld=json.dumps(faq_ld, ensure_ascii=False),
            copy_note=copy_note, home=pre or "./", nav=nav, h1=e(p["h1"]), answer=e(p["answer"]),
-           checked=p.get("checked", CHECKED), body=p["body"], cta=cta_html(p),
+           checked=p.get("checked", CHECKED), disclaimer=e(disclaimer), footer=e(footer), body=p["body"], cta=cta_html(p),
            faq=faq_html, src=src_html, scripts=scripts)
 
 

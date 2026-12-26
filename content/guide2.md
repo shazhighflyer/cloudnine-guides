@@ -1,9 +1,9 @@
 - Search phrase · etsy fees spreadsheet uk · supplied R2-AC Q4
-- H1 · How Etsy fees work for UK sellers
-- HTML title · Etsy fees UK: read your order costs
+- H1 · Etsy fees UK: what is left from a £12 sale?
+- HTML title · Etsy fees UK: what is left from a £12 sale?
 - Meta description · See where to find Etsy fees on your statement and how to subtract actual fees, item costs and postage from one sale.
 
-To see what’s left from an Etsy sale, start with the sale proceeds and subtract your item and packaging costs, postage and the actual fees shown on your Etsy statement. The free fee check spreadsheet does that subtraction for one sale. It uses the figures you enter and leaves fee and VAT calculations to Etsy.
+On a fictional £12.00 Etsy sale, £6.50 is left after £1.45 in fees, £1.20 in materials and £2.85 in postage. The fee figure is an example of what you might read on a statement. The free fee check sheet subtracts the amounts you enter and does not work out fees or VAT.
 
 ### Read the order and the fee lines separately
 

@@ -1,9 +1,9 @@
 - Search phrase · how to split rent and bills in a house share UK
-- H1 · How do we split rent and bills in a UK house share?
-- HTML title · How to split rent and bills in a UK house share
-- Meta description · Compare room size, equal shares and days lived in a house share, with a worked example of rent and bills when someone moves in mid-month.
+- H1 · How to split rent and bills when someone moves in mid-month
+- HTML title · How to split rent and bills when someone moves in mid-month
+- Meta description · See how to split rent from move-in day and shared bills by days lived there, with a worked mid-month house share example.
 
-Agree a way to split each cost before you add up what everyone owes. You might split rent by room size and shared bills equally, or by days in the house if someone moves in mid-month. Write down the dates, the amounts and who covers any empty-room share so everyone can check the sums.
+As a household arrangement, you can start the new housemate’s rent share on the day they move in and split shared bills by the days each person lived there. Agree who covers the empty-room rent before that day. Check the tenancy agreement separately if it sets different payment dates or responsibilities.
 
 ### Agree the split in five steps
 
@@ -48,6 +48,10 @@ Round the shares at the end and agree who takes the remaining penny. Check the r
 **Does our spreadsheet change the tenancy agreement?**
 
 Treat the sheet as a record of your household’s split. For questions about who is responsible under the agreement, check your documents and use the guidance below.
+
+**How do we split rent when one room is bigger?**
+
+If everyone agrees, divide each room’s floor area by the total area of the bedrooms. Multiply the rent by that share, then account for any move-in days separately.
 
 ### Sources
 

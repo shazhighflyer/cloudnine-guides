@@ -6,7 +6,12 @@ body{margin:0;background:var(--cream);color:var(--cocoa);font:18px/1.6 system-ui
 header.site{background:var(--sage);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
 header.site a.brand{font:700 1.05rem Georgia,"Times New Roman",serif;text-decoration:none}
-nav a{margin-right:14px;font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:4px 8px}
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;font-size:.95rem;white-space:nowrap}
+@media(max-width:33.99rem){
+header.site nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:0}
+header.site nav a{padding:0 2px;font-size:.84rem}
+}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--cocoa)}
 h1{font-size:1.9rem;margin:1.4rem 0 .6rem}
 h2{font-size:1.35rem;margin:2rem 0 .5rem}

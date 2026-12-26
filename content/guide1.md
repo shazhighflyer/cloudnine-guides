@@ -1,9 +1,19 @@
 - Search phrase · Mileage Log Spreadsheet UK · supplied R2-AC Q4 phrase; informational angle
-- H1 · 2026–27 UK mileage rates for cars and vans
-- HTML title · UK mileage rates 2026–27: cars and vans
-- Meta description · See the 2026–27 car and van mileage bands, an example spanning both rates and a simple checklist for recording business journeys.
+- H1 · Mileage log example UK: what to write for each journey
+- HTML title · Mileage log example UK: what to write for each journey
+- Meta description · See three fictional entries for a UK business mileage log, then check the 2026/27 car and van mileage bands.
 
-For the UK 2026–27 tax year, the car and van mileage rates are 55p per business mile for the first 10,000 miles and 25p per mile after that. Announced on 21 May 2026, the increase took effect from 6 April 2026 and also applies to self-employed simplified mileage. Information only, not tax advice.
+For each business journey, write the date, where you started and finished, why you travelled and how many miles you covered. Give each trip its own row, even when you take the same route twice. The fictional log below shows what that looks like before you add up the miles or apply any rate.
+
+### Three fictional mileage log entries
+
+| Date | Start → finish | Reason | Miles |
+|---|---|---|---:|
+| 08/04/2026 | Office → client studio | Project meeting | 8 |
+| 09/04/2026 | Office → supplier | Collect materials | 12 |
+| 10/04/2026 | Client studio → office | Return from site visit | 10 |
+| Total | | | 30 |
+
 ### Set up your log before entering a total
 
 1. **Choose the period.** Put the tax year at the top of the sheet. If you have journeys on both sides of 6 April, keep dates visible and make separate subtotals for the two years. A single running total that crosses April makes it hard to tell which entries belong together.
@@ -13,7 +23,7 @@ For the UK 2026–27 tax year, the car and van mileage rates are 55p per busines
 
 ### Worked fictional example
 
-Alex’s log contains 10,040 business miles in a car during 2026–27. To see how the bands work, split the distance into the first 10,000 miles and the 40 miles above that threshold. The table shows the arithmetic only.
+The three sample entries above show how to keep a log. In a separate fictional annual example, Alex’s log contains 10,040 business miles in a car during 2026/27. To see how the bands work, split the distance into the first 10,000 miles and the 40 miles above that threshold. The table shows the arithmetic only.
 
 | Band | Miles in band | Arithmetic |
 |---|---:|---:|
@@ -31,7 +41,7 @@ The change announced on 21 May 2026 took effect retrospectively from 6 April 202
 
 **Does 55p apply after 10,000 business miles?**
 
-For 2026–27 the car and van rate for miles above 10,000 is 25p.
+For 2026/27 the car and van rate for miles above 10,000 is 25p.
 
 **Do these bands apply to self-employed simplified mileage?**
 

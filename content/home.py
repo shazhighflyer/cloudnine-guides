@@ -10,11 +10,11 @@ PAGE = dict(
     body="""
 <h2>The seven guides</h2>
 <ul class="cards">
-<li><a href="uk-mileage-rate-2026-27/">2026–27 UK mileage rates for cars and vans</a><br>The 55p and 25p car and van bands, with a worked example and a small calculator.</li>
-<li><a href="etsy-fees-uk/">How Etsy fees work for UK sellers</a><br>How to read the fee lines on an order, using a fictional £12 sale.</li>
-<li><a href="self-assessment-deadline-2027/">Self Assessment records checklist for 31 January 2027</a><br>A folder and index for your 2025–26 income, expense and journey records.</li>
-<li><a href="no-spend-january-2027/">How to plan No Spend January 2027</a><br>Rules, essentials, a fictional weekly example and a 31 day tracker.</li>
-<li><a href="split-bills-house-share-uk/">How do we split rent and bills in a UK house share?</a><br>Room-size rent, shared bills and a fictional mid-month move.</li>
+<li><a href="uk-mileage-rate-2026-27/">Mileage log example UK: what to write for each journey</a><br>The 55p and 25p car and van bands, with a worked example and a small calculator.</li>
+<li><a href="etsy-fees-uk/">Etsy fees UK: what is left from a £12 sale?</a><br>How to read the fee lines on an order, using a fictional £12 sale.</li>
+<li><a href="self-assessment-deadline-2027/">What do I need for my Self Assessment tax return? 2025/26</a><br>A folder and index for your 2025/26 income, expense and journey records.</li>
+<li><a href="no-spend-january-2027/">No Spend January 2027 rules: what counts and what doesn't</a><br>Rules, essentials, a fictional weekly example and a 31 day tracker.</li>
+<li><a href="split-bills-house-share-uk/">How to split rent and bills when someone moves in mid-month</a><br>Room-size rent, shared bills and a fictional mid-month move.</li>
 <li><a href="student-budget-uk/">How much can I spend a week from my student loan?</a><br>A weekly forecast from starting cash, expected payments and planned costs.</li>
 <li><a href="cornell-notes-method/">How do I take Cornell notes, step by step?</a><br>Set up the cues, notes and summary areas, then try a short worked example.</li>
 </ul>

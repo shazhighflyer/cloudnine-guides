@@ -1,9 +1,9 @@
 - Search phrase · no spend challenge tracker spreadsheet · supplied JAN-DEMAND autocomplete
-- H1 · How to plan No Spend January 2027
-- HTML title · No Spend January 2027: plan your challenge
+- H1 · No Spend January 2027 rules: what counts and what doesn't
+- HTML title · No Spend January 2027 rules: what counts and what doesn't
 - Meta description · Set your No Spend January rules, allow essentials, track exceptions and use a fictional weekly example to plan a review.
 
-A No Spend January challenge starts with a short list of spending you want to pause and a separate list of essentials and commitments you’ll keep paying. Log purchases as they happen, including exceptions, and review your own rules each week. The aim is to learn what prompts spending and decide what to carry into February.
+Keep essentials and commitments such as rent, groceries and work travel outside your No Spend January challenge. The spending you choose to pause, such as takeaway coffees or impulse buys, counts towards it. Decide on exceptions before you start, and log any purchases in scope so you can see what happened.
 ### Pick rules you can use on a normal day
 
 1. **Choose a few categories.** Give your challenge a clear scope, such as takeaway coffees and impulse buys. Write what you want to pause and why. If the aim is to spot habits, recording when and where you usually buy something gives you more to work with than a tally alone.
