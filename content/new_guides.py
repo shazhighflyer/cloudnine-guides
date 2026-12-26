@@ -21,4 +21,5 @@ PAGES = [
     guide("guide6.md", "student-budget-uk", "Student", "4620702413"),
     guide("guide7.md", "cornell-notes-method", "Cornell", "4620713286"),
     guide("guide8.md", "split-bills-couples-uk", "Couples"),
+    guide("guide9.md", "longer-commute-for-more-money-uk", "Commute", "4624403966"),
 ]

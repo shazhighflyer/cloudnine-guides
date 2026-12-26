@@ -9,8 +9,8 @@ header.site a.brand{font:700 1.05rem Georgia,"Times New Roman",serif;text-decora
 nav{display:flex;flex-wrap:wrap;gap:4px 8px}
 nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;font-size:.95rem;white-space:nowrap}
 @media(max-width:33.99rem){
-header.site nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:0}
-header.site nav a{padding:0 2px;font-size:.84rem}
+header.site nav{width:100%;gap:0 4px}
+header.site nav a{padding:0 5px;min-width:44px;font-size:.84rem}
 }
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--cocoa)}
 h1{font-size:1.9rem;margin:1.4rem 0 .6rem}
