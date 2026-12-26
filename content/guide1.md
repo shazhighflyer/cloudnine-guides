@@ -47,4 +47,4 @@ Keep separate tax-year subtotals so you can match each set of journeys to its ow
 - [GOV.UK simplified expenses vehicle rates](https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles) · checked 20 December 2026.
 - [GOV.UK mileage rate history](https://www.gov.uk/government/publications/rates-and-allowances-travel-mileage-and-fuel-allowances/travel-mileage-and-fuel-rates-and-allowances) · checked 20 December 2026.
 
-If you’d like a spreadsheet with separate places for journeys and editable rate cells, see the Mileage Log Spreadsheet UK on Etsy. [LINK NEEDED · insert verified live listing URL after launch.]
+If you would like a spreadsheet for journeys and editable rate cells, see the [Mileage Tracker Spreadsheet UK](https://www.etsy.com/uk/listing/4646661200) on Etsy.
