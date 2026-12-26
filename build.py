@@ -6,10 +6,11 @@ from mileage import PAGE as MILEAGE
 from fees import PAGE as FEES
 from sa import PAGE as SA
 from nospend import PAGE as NOSPEND
+from new_guides import PAGES as NEW_GUIDES
 
 BASE = "https://shazhighflyer.github.io/cloudnine-guides/"
 CHECKED = "20/12/2026"
-PAGES = [HOME, MILEAGE, FEES, SA, NOSPEND]
+PAGES = [HOME, MILEAGE, FEES, SA, NOSPEND, *NEW_GUIDES]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
 
@@ -43,6 +44,10 @@ def render(p):
                        for x in (s3 if len(s3) == 3 else (s3[0], s3[1], "") for s3 in p["sources"]))
     c = p["cta"]
     scripts = "".join('<script src="%sassets/%s" defer></script>' % (pre, s) for s in p.get("scripts", []))
+    if p.get("checked"):
+        copy_note = "<!-- Copy: content/%s. Sources are listed below. -->" % p["_file"]
+    else:
+        copy_note = "<!-- Copy: C78 (content/%s). Facts checked against gov.uk and the studio taster file on 20/12/2026. -->" % p["_file"]
     return """<!doctype html>
 <html lang="en-GB">
 <head>
@@ -63,7 +68,7 @@ def render(p):
 <script type="application/ld+json">%(ld)s</script>
 </head>
 <body>
-<!-- Copy: C78 (content/%(slugfile)s). Facts checked against gov.uk and the studio taster file on 20/12/2026. -->
+%(copy_note)s
 <header class="site"><div class="wrap"><a class="brand" href="%(home)s">Cloud Nine Paper Studio</a><nav aria-label="Guides">%(nav)s</nav></div></header>
 <main class="wrap">
 <h1>%(h1)s</h1>
@@ -81,14 +86,15 @@ def render(p):
 </body>
 </html>
 """ % dict(title=e(p["title"]), desc=e(p["description"]), canon=canon, pre=pre, ld=json.dumps(faq_ld, ensure_ascii=False),
-           slugfile=p["_file"], home=pre or "./", nav=nav, h1=e(p["h1"]), answer=e(p["answer"]),
-           checked=CHECKED, body=p["body"], cta=cta_html(p),
+           copy_note=copy_note, home=pre or "./", nav=nav, h1=e(p["h1"]), answer=e(p["answer"]),
+           checked=p.get("checked", CHECKED), body=p["body"], cta=cta_html(p),
            faq=faq_html, src=src_html, scripts=scripts)
 
 
 files = {"home": HOME, "mileage": MILEAGE, "fees": FEES, "sa": SA, "nospend": NOSPEND}
 for k, p in files.items():
     p["_file"] = {"home": "home.py", "mileage": "guide1.md", "fees": "guide2.md", "sa": "guide3.md", "nospend": "guide4.md"}[k]
+for p in PAGES:
     out = os.path.join(ROOT, p["path"], "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8", newline="\n").write(render(p))
@@ -112,7 +118,8 @@ open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8", newline="\n").write(
 </html>
 """)
 
-urls = "".join("<url><loc>%s</loc><lastmod>2026-12-20</lastmod></url>\n" % (BASE + p["path"]) for p in PAGES)
+urls = "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>\n" %
+               (BASE + p["path"], "-".join(reversed(p.get("checked", CHECKED).split("/")))) for p in PAGES)
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n").write(
