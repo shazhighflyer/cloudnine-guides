@@ -56,6 +56,7 @@ def load(name):
     for l in src_lines:
         m = re.match(r"\[([^\]]+)\]\(([^)]+)\)(.*)$", l)
         sources.append((m.group(1), m.group(2), m.group(3)) if m else (None, None, l))
-    cta_md = [l for l in srcs.strip().split("\n") if l.strip() and not l.startswith("- ")][-1]
+    closing = [l for l in srcs.strip().split("\n") if l.strip() and not l.startswith("- ")]
+    cta_md = closing[-1] if closing else None
     return dict(h1=meta["h1"], title=meta["title"], description=meta["description"], answer=answer.strip(),
                 body=_blocks(main.strip().split("\n")), faq=faq, sources=sources, cta_md=cta_md)

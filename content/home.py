@@ -2,13 +2,13 @@
 import sys, os
 PAGE = dict(
     slug="", path="", nav="Home",
-    title="Cloud Nine Paper Studio: seven practical UK guides",
-    description="Seven plain guides on mileage, Etsy fees, Self Assessment records, No Spend January, house share bills, student budgets and Cornell notes.",
+    title="Cloud Nine Paper Studio: eight practical UK guides",
+    description="Seven plain guides on mileage, Etsy fees, Self Assessment records, No Spend January, house share bills, student budgets, Cornell notes and splitting bills as a couple.",
     h1="Cloud Nine Paper Studio: practical UK guides",
     checked="26/12/2026",
-    answer="Cloud Nine Paper Studio is a small UK shop making spreadsheets and digital planners. These seven guides cover mileage records, Etsy fees, Self Assessment paperwork, a no spend January, house share bills, student budgets and Cornell notes. Each guide includes an example you can try on paper or in your own file.",
+    answer="Cloud Nine Paper Studio is a small UK shop making spreadsheets and digital planners. These eight guides cover mileage records, Etsy fees, Self Assessment paperwork, a no spend January, house share bills, student budgets, Cornell notes and splitting bills as a couple. Each guide includes an example you can try on paper or in your own file.",
     body="""
-<h2>The seven guides</h2>
+<h2>The eight guides</h2>
 <ul class="cards">
 <li><a href="uk-mileage-rate-2026-27/">Mileage log example UK: what to write for each journey</a><br>The 55p and 25p car and van bands, with a worked example and a small calculator.</li>
 <li><a href="etsy-fees-uk/">Etsy fees UK: what is left from a £12 sale?</a><br>How to read the fee lines on an order, using a fictional £12 sale.</li>
@@ -17,6 +17,7 @@ PAGE = dict(
 <li><a href="split-bills-house-share-uk/">How to split rent and bills when someone moves in mid-month</a><br>Room-size rent, shared bills and a fictional mid-month move.</li>
 <li><a href="student-budget-uk/">How much can I spend a week from my student loan?</a><br>A weekly forecast from starting cash, expected payments and planned costs.</li>
 <li><a href="cornell-notes-method/">How do I take Cornell notes, step by step?</a><br>Set up the cues, notes and summary areas, then try a short worked example.</li>
+<li><a href="split-bills-couples-uk/">How to split bills with your partner based on income (UK)</a><br>Split joint bills by take-home pay, with a worked 60/40 example.</li>
 </ul>
 <h2>Who we are</h2>
 <p>Cloud Nine Paper Studio is a UK Etsy shop. We make spreadsheets and digital planners for work, home and study. These guides explain the methods in plain English, with links to the sources.</p>

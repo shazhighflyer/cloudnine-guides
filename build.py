@@ -21,6 +21,8 @@ def utm(url, slug):
 
 def cta_html(p):
     c = p["cta"]
+    if not c:
+        return ""
     u = e(utm(c["url"], p["slug"]))
     if "md" in c:  # C78 closing sentence: its markdown link points at the utm URL
         import re
@@ -55,6 +57,7 @@ def render(p):
         copy_note = "<!-- Copy: content/%s. Sources are listed below. -->" % p["_file"]
     else:
         copy_note = "<!-- Copy: C78 (content/%s). Facts checked against gov.uk and the studio taster file on 20/12/2026. -->" % p["_file"]
+    cta = cta_html(p)
     return """<!doctype html>
 <html lang="en-GB">
 <head>
@@ -82,7 +85,7 @@ def render(p):
 <p class="answer">%(answer)s</p>
 <p class="meta">Last checked %(checked)s. %(disclaimer)s</p>
 %(body)s
-<div class="cta">%(cta)s</div>
+%(cta)s
 <h2>Frequently asked questions</h2>
 %(faq)s
 <h2>Sources</h2>
@@ -94,7 +97,7 @@ def render(p):
 </html>
 """ % dict(title=e(p["title"]), desc=e(p["description"]), canon=canon, pre=pre, ld=json.dumps(faq_ld, ensure_ascii=False),
            copy_note=copy_note, home=pre or "./", nav=nav, h1=e(p["h1"]), answer=e(p["answer"]),
-           checked=p.get("checked", CHECKED), disclaimer=e(disclaimer), footer=e(footer), body=p["body"], cta=cta_html(p),
+           checked=p.get("checked", CHECKED), disclaimer=e(disclaimer), footer=e(footer), body=p["body"], cta=('<div class="cta">%s</div>' % cta) if cta else "",
            faq=faq_html, src=src_html, scripts=scripts)
 
 
