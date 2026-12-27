@@ -9,5 +9,5 @@ PAGE = dict(
     slug="etsy-fees-uk", path="etsy-fees-uk/", nav="Etsy fees", checked="26/12/2026",
     title=_d["title"], description=_d["description"], h1=_d["h1"], answer=_d["answer"],
     body=_d["body"] + _taster, faq=_d["faq"], sources=_d["sources"],
-    cta=dict(md=_d["cta_md"], url="https://www.etsy.com/uk/listing/4621031421"),
+    cta=dict(md=_d["cta_md"], url="https://cloudninepaperstudio.etsy.com/uk/listing/4621031421/uk-etsy-fees-profit-calculator"),
 )

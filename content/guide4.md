@@ -46,4 +46,4 @@ Review what you logged and choose one habit or spending rule to carry into Febru
 
 - Original planning exercise and fictional figures. Product scope checked against the studio’s No Spend January workbook spec.
 
-If a workbook would help you see the month at a glance, see the [No Spend January Challenge](https://www.etsy.com/listing/4624403638) on Etsy.
+If a workbook would help you see the month at a glance, see the [No Spend January Challenge](https://cloudninepaperstudio.etsy.com/uk/listing/4624403638/no-spend-january-2027-challenge-google) on Etsy.

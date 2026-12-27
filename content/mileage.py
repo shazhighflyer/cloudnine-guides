@@ -22,7 +22,6 @@ PAGE = dict(
     body=_d["body"] + _calc, faq=_d["faq"], sources=_d["sources"],
     # C78 closing line says "Mileage Log Spreadsheet UK ... [LINK NEEDED]". Until 250 is live (28/12) this points at 234,
     # so the sentence names 234 honestly. See marketing/guides/TODO-250-URL.md in the studio repo.
-    cta=dict(md="If you’d like a spreadsheet with separate places for journeys and editable rate cells, the [UK Self Assessment Tracker](x) on Etsy includes a mileage log.",
-             url="https://www.etsy.com/uk/listing/4624391368"),
+    cta=dict(md=_d["cta_md"], url="https://cloudninepaperstudio.etsy.com/uk/listing/4624391368/uk-self-assessment-tax-return-tracker"),
     scripts=["mileage.js"],
 )

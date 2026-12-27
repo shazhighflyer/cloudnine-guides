@@ -59,4 +59,4 @@ If everyone agrees, divide each room’s floor area by the total area of the bed
 - [MoneyHelper: How to split rent and bills fairly](https://www.moneyhelper.org.uk/en/blog/utilities/how-to-split-rent-and-bills-fairly) · checked 26 December 2026.
 - All people and amounts in the worked example are fictional.
 
-If you’d like a spreadsheet for the household split, see the [Bill Splitter Spreadsheet UK](https://www.etsy.com/uk/listing/4646610540) on Etsy.
+If you’d like a spreadsheet for the household split, see the [Bill Splitter Spreadsheet UK](https://cloudninepaperstudio.etsy.com/uk/listing/4646610540/bill-splitter-spreadsheet-uk-house-share) on Etsy.

@@ -15,16 +15,12 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
 
 
-def utm(url, slug):
-    return "%s?utm_source=guides&utm_medium=site&utm_campaign=%s" % (url, slug or "home")
-
-
 def cta_html(p):
     c = p["cta"]
     if not c:
         return ""
-    u = e(utm(c["url"], p["slug"]))
-    if "md" in c:  # C78 closing sentence: its markdown link points at the utm URL
+    u = e(c["url"])
+    if "md" in c:
         import re
         t = e(c["md"], quote=False)
         t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: '<a href="%s" rel="noopener">%s</a>' % (u, m.group(1)), t)
@@ -39,6 +35,7 @@ def render(p):
         nav = "".join('<a href="%s">%s</a>' % (q["path"] or "./", e(q["nav"])) for q in PAGES if q is not p)
     else:
         nav = "".join('<a href="%s">%s</a>' % (pre + q["path"], e(q["nav"])) for q in PAGES if q is not p)
+    nav += '<a href="%s" rel="noopener">Etsy shop</a>' % e(HOME["cta"]["url"])
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
     faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (e(q), e(a)) for q, a in p["faq"])

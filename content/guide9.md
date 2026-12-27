@@ -47,4 +47,4 @@ Put hours, leave, pension, home working and notice alongside the pay and travel 
 - [GOV.UK: National Insurance contribution rates](https://www.gov.uk/government/publications/rates-and-allowances-national-insurance-contributions/rates-and-allowances-national-insurance-contributions) · main employee rate for 2026/27. Checked 26 December 2026.
 - Cloud Nine Paper Studio’s Job Offer Comparison fictional example, Compare tab · source for the before-tax table only.
 
-The [Job Offer Comparison Spreadsheet UK](https://www.etsy.com/uk/listing/4624403966) compares offers before tax. It does not work out take-home pay.
+The [Job Offer Comparison Spreadsheet UK](https://cloudninepaperstudio.etsy.com/uk/listing/4624403966/job-offer-comparison-spreadsheet-uk) compares offers before tax. It does not work out take-home pay.

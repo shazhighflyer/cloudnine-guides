@@ -51,4 +51,4 @@ It shows what remains from one sale after the entries you made. A payout can inc
 - [Etsy digital VAT](https://help.etsy.com/hc/en-gb/articles/115015587567-How-VAT-Works-on-Digital-Items) · checked 20 December 2026.
 - Free fee check sheet inputs and fictional example · checked 26 December 2026.
 
-If you’d like a worksheet to compare fee scenarios, see the [UK Etsy Fees & Profit Calculator](https://www.etsy.com/listing/4621031421) on Etsy.
+If you’d like a worksheet to compare fee scenarios, see the [UK Etsy Fees & Profit Calculator](https://cloudninepaperstudio.etsy.com/uk/listing/4621031421/uk-etsy-fees-profit-calculator) on Etsy.

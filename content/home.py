@@ -3,7 +3,7 @@ import sys, os
 PAGE = dict(
     slug="", path="", nav="Home",
     title="Cloud Nine Paper Studio: nine practical UK guides",
-    description="Seven plain guides on mileage, Etsy fees, Self Assessment records, No Spend January, house share bills, student budgets, Cornell notes, splitting bills as a couple and comparing a pay rise with a longer commute.",
+    description="Nine plain guides on mileage, Etsy fees, Self Assessment records, No Spend January, house share bills, student budgets, Cornell notes, splitting bills as a couple and comparing a pay rise with a longer commute.",
     h1="Cloud Nine Paper Studio: practical UK guides",
     checked="26/12/2026",
     answer="Cloud Nine Paper Studio is a small UK shop making spreadsheets and digital planners. These nine guides cover work, household money and study, from keeping mileage records to splitting bills and comparing a longer commute. Each guide includes a fictional example you can follow on paper or in your own file.",
@@ -28,8 +28,8 @@ PAGE = dict(
         ("How often are the guides checked?", "Each page shows the date it was last checked."),
         ("Where can I see the templates?", "The Cloud Nine Paper Studio shop on Etsy has the spreadsheets and digital planners. Each listing gives its format."),
     ],
-    sources=[("Cloud Nine Paper Studio on Etsy", "https://www.etsy.com/uk/shop/CloudNinePaperStudio?utm_source=guides&utm_medium=site&utm_campaign=home"),
+    sources=[("Cloud Nine Paper Studio on Etsy", "https://cloudninepaperstudio.etsy.com"),
              ("GOV.UK: Self Assessment tax returns", "https://www.gov.uk/self-assessment-tax-returns")],
     cta=dict(text="See the templates in the Cloud Nine Paper Studio shop.", label="Visit the shop on Etsy",
-             url="https://www.etsy.com/uk/shop/CloudNinePaperStudio"),
+             url="https://cloudninepaperstudio.etsy.com"),
 )

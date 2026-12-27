@@ -51,4 +51,4 @@ It organises documents and leaves filing and tax calculations to the appropriate
 
 - [GOV.UK 2025/26 deadline confirmation](https://www.gov.uk/government/news/self-assessment-deadline-incoming-100-days-to-go) · checked 20 December 2026.
 
-If you prefer one workbook for the index, see the [UK Self Assessment Tracker](https://www.etsy.com/listing/4624391368) on Etsy.
+If you prefer one workbook for the index, see the [UK Self Assessment Tracker](https://cloudninepaperstudio.etsy.com/uk/listing/4624391368/uk-self-assessment-tax-return-tracker) on Etsy.

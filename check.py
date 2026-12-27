@@ -75,12 +75,18 @@ t = [s.title for p, s in parsed.items()]; d = [s.desc for p, s in parsed.items()
 print("  titles unique:", len(set(t)) == len(t), "| descriptions unique:", len(set(d)) == len(d))
 fail += not (len(set(t)) == len(t) and len(set(d)) == len(d))
 for p, s in parsed.items(): print("   ", os.path.relpath(p, ROOT), "|", len(s.title), "chars title |", len(s.desc), "chars desc")
-print("\n== Listing links carry utm tags")
+print("\n== Direct shop and listing links")
+shop = "https://cloudninepaperstudio.etsy.com"
 for p, s in parsed.items():
-    for h in s.links:
-        if re.match(r"https://www\.etsy\.com/(uk/)?(listing|shop)/", h):
-            ok = "utm_source=guides&utm_medium=site&utm_campaign=" in h; fail += not ok
-            print("  %-4s %s -> %s" % ("OK" if ok else "FAIL", os.path.relpath(p, ROOT), h))
+    rel = os.path.relpath(p, ROOT)
+    legacy = [h for h in s.links if re.match(r"https://www\.etsy\.com/(?:uk/)?(?:listing|shop)/", h)]
+    owned = [h for h in s.links if h.startswith(shop + "/")]
+    listings = [h for h in owned if re.fullmatch(re.escape(shop) + r"/uk/listing/\d+/[a-z0-9-]+", h)]
+    expected = 0 if rel in {"index.html", "404.html"} else 1
+    ok = len(listings) == len(owned) == expected and not legacy
+    ok = ok and (rel == "404.html" or shop in s.links)
+    fail += not ok
+    print("  %-4s %s | %d listing links | %d legacy links" % ("OK" if ok else "FAIL", rel, len(listings), len(legacy)))
 if "--external" in sys.argv:
     print("\n== External links (one plain GET each, no retry)")
     seen = set()

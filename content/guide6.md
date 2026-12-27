@@ -52,4 +52,4 @@ Yes. Make columns for the date, amount and whether the money is expected, receiv
 - [MoneyHelper: Budgeting for college or university](https://www.moneyhelper.org.uk/en/family-and-care/student-and-graduate-money/budgeting-for-college-or-university) · checked 26 December 2026.
 - All figures in the worked example are fictional.
 
-If you’d like a workbook for the plan, see the [Student Budget Spreadsheet UK](https://www.etsy.com/uk/listing/4620702413) on Etsy.
+If you’d like a workbook for the plan, see the [Student Budget Spreadsheet UK](https://cloudninepaperstudio.etsy.com/uk/listing/4620702413/uk-student-budget-spreadsheet-for-google) on Etsy.

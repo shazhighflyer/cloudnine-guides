@@ -19,6 +19,6 @@ PAGE = dict(
     slug="no-spend-january-2027", path="no-spend-january-2027/", nav="No Spend",
     title=_d["title"], description=_d["description"], h1=_d["h1"], answer=_d["answer"],
     body=_d["body"] + _tracker, faq=_d["faq"], sources=_d["sources"],
-    cta=dict(md=_d["cta_md"], url="https://www.etsy.com/uk/listing/4624403638"),
+    cta=dict(md=_d["cta_md"], url="https://cloudninepaperstudio.etsy.com/uk/listing/4624403638/no-spend-january-2027-challenge-google"),
     scripts=["tracker.js"],
 )

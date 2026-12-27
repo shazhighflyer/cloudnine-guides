@@ -49,4 +49,4 @@ Use a cue column on each page. Give each page a clear topic so you can find the 
 - [Cornell University: Take Note](https://alumni.cornell.edu/cornellians/cornell-notes/) · describes the summary section across the bottom. Checked 26 December 2026.
 - The class survey and its figures are fictional.
 
-If you’d like a reusable page layout, see the [Cornell Notes Notebook](https://www.etsy.com/uk/listing/4620713286) on Etsy.
+If you’d like a reusable page layout, see the [Cornell Notes Notebook](https://cloudninepaperstudio.etsy.com/uk/listing/4620713286/cornell-notes-digital-notebook-for-ipad) on Etsy.

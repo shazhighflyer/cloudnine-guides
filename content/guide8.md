@@ -42,3 +42,5 @@ With a 50/50 split, they’d each pay £1,200 ÷ 2 = £600. With the income-base
 
 - [MoneyHelper: How to split rent and bills fairly](https://www.moneyhelper.org.uk/en/blog/utilities/how-to-split-rent-and-bills-fairly) · explains splitting by take-home income as one option. Checked 26 December 2026.
 - All amounts in the worked example are fictional.
+
+If you'd like a spreadsheet for this, the [UK Couples Joint Budget Spreadsheet](https://cloudninepaperstudio.etsy.com/uk/listing/4624398691/uk-couples-joint-budget-spreadsheet-for) has a "By income" split. Enter both take-home pays and it works out each share of your planned bills. It can also split 50/50 or by your own percentage.
