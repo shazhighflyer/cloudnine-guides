@@ -82,8 +82,17 @@ for p, s in parsed.items():
     legacy = [h for h in s.links if re.match(r"https://www\.etsy\.com/(?:uk/)?(?:listing|shop)/", h)]
     owned = [h for h in s.links if h.startswith(shop + "/")]
     listings = [h for h in owned if re.fullmatch(re.escape(shop) + r"/uk/listing/\d+/[a-z0-9-]+", h)]
-    expected = 0 if rel in {"index.html", "404.html"} else 1
-    ok = len(listings) == len(owned) == expected and not legacy
+    exceptions = {
+        "import-digital-planner-goodnotes": 3,
+    }
+    slug = os.path.basename(os.path.dirname(p))
+    expected = 0 if rel in {"index.html", "404.html"} else exceptions.get(slug, 1)
+    pending = False
+    if slug == "budget-paid-every-four-weeks":
+        text = open(p, encoding="utf-8").read()
+        pending = (text.count('data-pending-listing="LINK-281"') == 1
+                   and "LINK-281 (listing link pending)" in text)
+    ok = len(listings) == len(owned) == (0 if pending else expected) and not legacy
     ok = ok and (rel == "404.html" or shop in s.links)
     fail += not ok
     print("  %-4s %s | %d listing links | %d legacy links" % ("OK" if ok else "FAIL", rel, len(listings), len(legacy)))

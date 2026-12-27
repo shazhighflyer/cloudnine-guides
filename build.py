@@ -19,22 +19,27 @@ def cta_html(p):
     c = p["cta"]
     if not c:
         return ""
+    if c["url"] == "LINK-281":
+        return '<p class="meta" data-pending-listing="LINK-281">%s</p>' % e(c["md"])
     u = e(c["url"])
     if "md" in c:
         import re
         t = e(c["md"], quote=False)
         t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: '<a href="%s" rel="noopener">%s</a>' % (u, m.group(1)), t)
-        return "<p>%s</p>" % t
+        related = p.get("related", ())
+        related_html = ""
+        if related:
+            links = ", ".join('<a href="%s" rel="noopener">%s</a>' % (e(url), e(label))
+                              for label, url in related)
+            related_html = "<p>Also available: %s.</p>" % links
+        return "<p>%s</p>%s" % (t, related_html)
     return '<p>%s</p><a class="btn" href="%s" rel="noopener">%s</a>' % (e(c["text"]), u, e(c["label"]))
 
 
 def render(p):
     pre = "" if p["path"] == "" else "../"
     canon = BASE + p["path"]
-    if pre == "":
-        nav = "".join('<a href="%s">%s</a>' % (q["path"] or "./", e(q["nav"])) for q in PAGES if q is not p)
-    else:
-        nav = "".join('<a href="%s">%s</a>' % (pre + q["path"], e(q["nav"])) for q in PAGES if q is not p)
+    nav = '<a href="%s">All guides</a>' % (pre or "./")
     nav += '<a href="%s" rel="noopener">Etsy shop</a>' % e(HOME["cta"]["url"])
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
@@ -48,7 +53,10 @@ def render(p):
         footer = disclaimer + " Rates and rules can change. Check the sources above."
     else:
         disclaimer = "Information only."
-        footer = disclaimer if not p["slug"] else disclaimer + " The example is fictional."
+        plain_footer = not p["slug"] or p["slug"] in {
+            "import-digital-planner-goodnotes", "goodnotes-planner-links-not-working"
+        }
+        footer = disclaimer if plain_footer else disclaimer + " The example is fictional."
     scripts = "".join('<script src="%sassets/%s" defer></script>' % (pre, s) for s in p.get("scripts", []))
     if p.get("checked"):
         copy_note = "<!-- Copy: content/%s. Sources are listed below. -->" % p["_file"]
