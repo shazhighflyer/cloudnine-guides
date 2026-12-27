@@ -44,5 +44,3 @@ Update the amounts against each payday. Check what will actually be in the pot b
 
 ### Sources
 - Fictional example. Payday dates calculated in 28-day steps and arithmetic checked on 27/12/2026.
-
-UK Budget Planner for Notion · LINK-281 (listing link pending).

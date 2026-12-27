@@ -13,7 +13,7 @@ def guide(source, slug, nav, listing_url, checked="26/12/2026", related=()):
         _file=source,
         checked=checked,
         related=related,
-        cta=dict(md=closing, url=listing_url),
+        cta=dict(md=closing, url=listing_url) if listing_url and closing else None,
     )
 
 
@@ -29,8 +29,12 @@ PAGES = [
               ("UK Student Planner", "https://cloudninepaperstudio.etsy.com/uk/listing/4621422311/2027-uk-student-planner-for-goodnotes-on"),
               ("Cornell Notes Notebook", "https://cloudninepaperstudio.etsy.com/uk/listing/4620713286/cornell-notes-digital-notebook-for-ipad"),
           )),
-    guide("guide11.md", "budget-paid-every-four-weeks", "Four-weekly pay", "LINK-281", "27/12/2026"),
+    guide("guide11.md", "budget-paid-every-four-weeks", "Four-weekly pay", None, "27/12/2026"),
     guide("guide12.md", "goodnotes-planner-links-not-working", "Goodnotes links",
           "https://cloudninepaperstudio.etsy.com/uk/listing/4620713286/cornell-notes-digital-notebook-for-ipad",
           "27/12/2026"),
+    guide("guide13.md", "use-goodnotes-planner-ipad", "Use a Goodnotes planner",
+          "https://cloudninepaperstudio.etsy.com/uk/listing/4621422311/2027-uk-student-planner-for-goodnotes-on",
+          "27/12/2026"),
+    guide("guide14.md", "notion-exam-countdown", "Notion exam countdown", None, "27/12/2026"),
 ]

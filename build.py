@@ -19,8 +19,6 @@ def cta_html(p):
     c = p["cta"]
     if not c:
         return ""
-    if c["url"] == "LINK-281":
-        return '<p class="meta" data-pending-listing="LINK-281">%s</p>' % e(c["md"])
     u = e(c["url"])
     if "md" in c:
         import re
@@ -54,7 +52,8 @@ def render(p):
     else:
         disclaimer = "Information only."
         plain_footer = not p["slug"] or p["slug"] in {
-            "import-digital-planner-goodnotes", "goodnotes-planner-links-not-working"
+            "import-digital-planner-goodnotes", "goodnotes-planner-links-not-working",
+            "use-goodnotes-planner-ipad", "notion-exam-countdown"
         }
         footer = disclaimer if plain_footer else disclaimer + " The example is fictional."
     scripts = "".join('<script src="%sassets/%s" defer></script>' % (pre, s) for s in p.get("scripts", []))

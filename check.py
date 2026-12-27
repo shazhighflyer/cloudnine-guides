@@ -84,15 +84,14 @@ for p, s in parsed.items():
     listings = [h for h in owned if re.fullmatch(re.escape(shop) + r"/uk/listing/\d+/[a-z0-9-]+", h)]
     exceptions = {
         "import-digital-planner-goodnotes": 3,
+        "budget-paid-every-four-weeks": 0,
+        "notion-exam-countdown": 0,
     }
     slug = os.path.basename(os.path.dirname(p))
     expected = 0 if rel in {"index.html", "404.html"} else exceptions.get(slug, 1)
-    pending = False
-    if slug == "budget-paid-every-four-weeks":
-        text = open(p, encoding="utf-8").read()
-        pending = (text.count('data-pending-listing="LINK-281"') == 1
-                   and "LINK-281 (listing link pending)" in text)
-    ok = len(listings) == len(owned) == (0 if pending else expected) and not legacy
+    ok = len(listings) == len(owned) == expected and not legacy
+    with open(p, encoding="utf-8") as page_file:
+        ok = ok and not re.search(r"\b(?:LINK-281|pending)\b", page_file.read(), re.I)
     ok = ok and (rel == "404.html" or shop in s.links)
     fail += not ok
     print("  %-4s %s | %d listing links | %d legacy links" % ("OK" if ok else "FAIL", rel, len(listings), len(legacy)))
