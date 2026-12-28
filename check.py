@@ -10,11 +10,16 @@ pages.sort()
 class P(HTMLParser):
     def __init__(s):
         super().__init__(); s.links = []; s.h1 = 0; s.title = ""; s.desc = ""; s.ld = []; s.in_title = False
-        s.in_ld = False; s.answer = None; s.in_answer = False; s.assets = []; s.canon = None; s.og = set()
+        s.in_ld = False; s.answer = None; s.in_answer = False; s.assets = []; s.canon = None; s.og = set(); s.meta = {}; s.images = []
     def handle_starttag(s, t, a):
         a = dict(a)
         if t == "a" and a.get("href"): s.links.append(a["href"])
         if t == "h1": s.h1 += 1
+        if t == "img": s.images.append(a)
+        if t == "meta":
+            key = a.get("property") or a.get("name")
+            if key:
+                s.meta.setdefault(key, []).append(a.get("content", ""))
         if t == "title": s.in_title = True
         if t == "meta" and a.get("name") == "description": s.desc = a.get("content", "")
         if t == "meta" and (a.get("property") or "").startswith("og:"): s.og.add(a["property"])
@@ -52,6 +57,58 @@ for p, s in parsed.items():
         if re.match(r"https?:|mailto:", h): continue
         t = pathfor(p, h); ok = os.path.isfile(t); fail += (not ok)
         print("  %-4s %s -> %s" % ("OK" if ok else "FAIL", os.path.relpath(p, ROOT), h))
+def jpeg_dimensions(data):
+    """Read JPEG dimensions and reject optional metadata containers."""
+    if not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
+        return None
+    offset = 2
+    dimensions = None
+    while offset + 4 <= len(data) and data[offset] == 255:
+        marker = data[offset + 1]
+        size = int.from_bytes(data[offset + 2:offset + 4], "big")
+        if size < 2 or offset + 2 + size > len(data):
+            return None
+        segment = data[offset + 4:offset + 2 + size]
+        if marker == 0xDA:
+            return dimensions
+        if marker == 0xE0 and (len(segment) != 14 or not segment.startswith(b"JFIF\0")):
+            return None
+        if 0xE1 <= marker <= 0xEF or marker == 0xFE:
+            return None
+        if marker in (0xC0, 0xC2) and len(segment) >= 5:
+            dimensions = (int.from_bytes(segment[3:5], "big"),
+                          int.from_bytes(segment[1:3], "big"))
+        offset += 2 + size
+    return None
+
+
+print("\n== Guide image, dimensions, file size and sharing metadata")
+for p, page in parsed.items():
+    rel = os.path.relpath(p, ROOT)
+    if rel == "404.html":
+        continue
+    slug = "home" if rel == "index.html" else os.path.basename(os.path.dirname(p))
+    asset = f"assets/guide-images/{slug}.jpg"
+    expected_src = asset if slug == "home" else "../" + asset
+    image = page.images[0] if len(page.images) == 1 else {}
+    prefix = os.path.join(ROOT, asset)
+    data = b""
+    if os.path.isfile(prefix):
+        with open(prefix, "rb") as image_file:
+            data = image_file.read()
+    ok = (image.get("src") == expected_src
+          and image.get("width") == "1200" and image.get("height") == "630"
+          and bool(image.get("alt", "").strip())
+          and 0 < len(data) < 200_000 and jpeg_dimensions(data) == (1200, 630)
+          and page.meta.get("og:image") == [BASE + asset]
+          and page.meta.get("og:image:width") == ["1200"]
+          and page.meta.get("og:image:height") == ["630"]
+          and page.meta.get("og:image:alt") == [image.get("alt")]
+          and page.meta.get("twitter:card") == ["summary_large_image"])
+    fail += not ok
+    print("  %-4s %s | %d bytes" % ("OK" if ok else "FAIL", rel, len(data)))
+
+
 print("\n== Sitemap URLs map to files")
 for u in re.findall(r"<loc>(.*?)</loc>", open(os.path.join(ROOT, "sitemap.xml")).read()):
     t = os.path.join(ROOT, u[len(BASE):], "index.html"); ok = os.path.isfile(t); fail += (not ok)

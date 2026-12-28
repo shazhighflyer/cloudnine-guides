@@ -12,7 +12,11 @@
 <meta property="og:description" content="Add a date column and one Notion formula to count calendar days to each exam. Test today, tomorrow and yesterday before using it.">
 <meta property="og:url" content="https://shazhighflyer.github.io/cloudnine-guides/notion-exam-countdown/">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://shazhighflyer.github.io/cloudnine-guides/assets/guide-images/notion-exam-countdown.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How do I count down to exams? Subtract today from the exam date.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#D7DFCF">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my exam tomorrow show a negative number?", "acceptedAnswer": {"@type": "Answer", "text": "Check the order of the dates in the formula. Exam date goes first and today() second. Also check that the date in the row is the day you meant to enter."}}, {"@type": "Question", "name": "Can I add the exam start time?", "acceptedAnswer": {"@type": "Answer", "text": "Keep it separate from the date used in this formula. That gives you a date-only countdown and somewhere to check the exact time before you travel or sign in."}}, {"@type": "Question", "name": "What if my exam date has not been confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "Leave the date unfilled and keep the row out of your countdown view by filtering for rows with an Exam date. Check the official timetable when a date becomes available."}}]}</script>
@@ -22,6 +26,7 @@
 <header class="site"><div class="wrap"><a class="brand" href="../">Cloud Nine Paper Studio</a><nav aria-label="Guides"><a href="../">All guides</a><a href="https://cloudninepaperstudio.etsy.com" rel="noopener">Etsy shop</a></nav></div></header>
 <main class="wrap">
 <h1>How do I count down the days to an exam in Notion?</h1>
+<img class="guide-image" src="../assets/guide-images/notion-exam-countdown.jpg" width="1200" height="630" alt="How do I count down to exams? Subtract today from the exam date.">
 <p class="answer">Add an Exam date property to a Notion database and use a formula to subtract today&#x27;s date from it. A date tomorrow gives 1, today gives 0, and a past date gives a negative number. Use date-only entries so the number counts calendar days without depending on the exam time.</p>
 <p class="meta">Last checked 27/12/2026. Information only.</p>
 <h2>Set up your exam table</h2>

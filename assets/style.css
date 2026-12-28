@@ -17,6 +17,7 @@ h1{font-size:1.9rem;margin:1.4rem 0 .6rem}
 h2{font-size:1.35rem;margin:2rem 0 .5rem}
 a{color:var(--cocoa);text-decoration-color:var(--deep);text-decoration-thickness:2px;text-underline-offset:3px}
 a:hover{background:var(--sage)}
+.guide-image{display:block;width:100%;height:auto;margin:0 0 1rem}
 .answer{background:var(--sage);border-left:5px solid var(--deep);padding:14px 16px;border-radius:4px;font-size:1.05rem;margin:1rem 0}
 .meta{font-size:.9rem;color:var(--cocoa)}
 table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.98rem}

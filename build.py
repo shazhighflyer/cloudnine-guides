@@ -7,6 +7,7 @@ from fees import PAGE as FEES
 from sa import PAGE as SA
 from nospend import PAGE as NOSPEND
 from new_guides import PAGES as NEW_GUIDES
+from share_images import CARDS, alt_text
 
 BASE = "https://shazhighflyer.github.io/cloudnine-guides/"
 CHECKED = "26/12/2026"
@@ -37,6 +38,8 @@ def cta_html(p):
 def render(p):
     pre = "" if p["path"] == "" else "../"
     canon = BASE + p["path"]
+    image_path = "assets/guide-images/" + (p["slug"] or "home") + ".jpg"
+    image_alt = e(alt_text(CARDS[p["slug"] or "home"]))
     nav = '<a href="%s">All guides</a>' % (pre or "./")
     nav += '<a href="%s" rel="noopener">Etsy shop</a>' % e(HOME["cta"]["url"])
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -76,7 +79,11 @@ def render(p):
 <meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(canon)s">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="%(image_url)s">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%(image_alt)s">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#D7DFCF">
 <link rel="stylesheet" href="%(pre)sassets/style.css">
 <script type="application/ld+json">%(ld)s</script>
@@ -86,6 +93,7 @@ def render(p):
 <header class="site"><div class="wrap"><a class="brand" href="%(home)s">Cloud Nine Paper Studio</a><nav aria-label="Guides">%(nav)s</nav></div></header>
 <main class="wrap">
 <h1>%(h1)s</h1>
+<img class="guide-image" src="%(image_src)s" width="1200" height="630" alt="%(image_alt)s">
 <p class="answer">%(answer)s</p>
 <p class="meta">Last checked %(checked)s. %(disclaimer)s</p>
 %(body)s
@@ -102,7 +110,8 @@ def render(p):
 """ % dict(title=e(p["title"]), desc=e(p["description"]), canon=canon, pre=pre, ld=json.dumps(faq_ld, ensure_ascii=False),
            copy_note=copy_note, home=pre or "./", nav=nav, h1=e(p["h1"]), answer=e(p["answer"]),
            checked=p.get("checked", CHECKED), disclaimer=e(disclaimer), footer=e(footer), body=p["body"], cta=('<div class="cta">%s</div>' % cta) if cta else "",
-           faq=faq_html, src=src_html, scripts=scripts)
+           faq=faq_html, src=src_html, scripts=scripts, image_url=e(BASE + image_path),
+           image_src=e(pre + image_path), image_alt=image_alt)
 
 
 files = {"home": HOME, "mileage": MILEAGE, "fees": FEES, "sa": SA, "nospend": NOSPEND}
