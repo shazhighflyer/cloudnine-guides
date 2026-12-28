@@ -148,7 +148,7 @@ for p, s in parsed.items():
     expected = 0 if rel in {"index.html", "404.html"} else exceptions.get(slug, 1)
     ok = len(listings) == len(owned) == expected and not legacy
     with open(p, encoding="utf-8") as page_file:
-        ok = ok and not re.search(r"\b(?:LINK-281|pending)\b", page_file.read(), re.I)
+        ok = ok and not re.search(r"\bLINK-[A-Z0-9-]+|\bpending\b", page_file.read(), re.I)
     ok = ok and (rel == "404.html" or shop in s.links)
     fail += not ok
     print("  %-4s %s | %d listing links | %d legacy links" % ("OK" if ok else "FAIL", rel, len(listings), len(legacy)))

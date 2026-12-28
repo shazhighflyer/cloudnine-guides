@@ -53,8 +53,8 @@ Keep separate tax-year subtotals so you can match each set of journeys to its ow
 
 ### Sources
 
-- [GOV.UK mileage policy and announcement date](https://www.gov.uk/government/publications/increase-to-approved-mileage-allowance-payments-amaps-and-self-employed-simplified-mileage-rates/increasing-mileage-rates) · checked 20 December 2026.
-- [GOV.UK simplified expenses vehicle rates](https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles) · checked 20 December 2026.
-- [GOV.UK mileage rate history](https://www.gov.uk/government/publications/rates-and-allowances-travel-mileage-and-fuel-allowances/travel-mileage-and-fuel-rates-and-allowances) · checked 20 December 2026.
+- [GOV.UK mileage policy and announcement date](https://www.gov.uk/government/publications/increase-to-approved-mileage-allowance-payments-amaps-and-self-employed-simplified-mileage-rates/increasing-mileage-rates) · checked 28 December 2026.
+- [GOV.UK simplified expenses vehicle rates](https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles) · checked 28 December 2026.
+- [GOV.UK mileage rate history](https://www.gov.uk/government/publications/rates-and-allowances-travel-mileage-and-fuel-allowances/travel-mileage-and-fuel-rates-and-allowances) · checked 28 December 2026.
 
-If you’d like a spreadsheet with separate places for journeys and editable rate cells, the [UK Self Assessment Tracker](https://cloudninepaperstudio.etsy.com/uk/listing/4624391368/uk-self-assessment-tax-return-tracker) on Etsy includes a mileage log.
+[Mileage Tracker for Google Sheets & Excel](https://cloudninepaperstudio.etsy.com/uk/listing/4646661200/mileage-tracker-spreadsheet-uk-business). Records only, not tax advice.

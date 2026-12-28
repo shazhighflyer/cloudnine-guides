@@ -20,8 +20,7 @@ PAGE = dict(
     slug="uk-mileage-rate-2026-27", path="uk-mileage-rate-2026-27/", nav="Mileage",
     title=_d["title"], description=_d["description"], h1=_d["h1"], answer=_d["answer"],
     body=_d["body"] + _calc, faq=_d["faq"], sources=_d["sources"],
-    # C78 closing line says "Mileage Log Spreadsheet UK ... [LINK NEEDED]". Until 250 is live (28/12) this points at 234,
-    # so the sentence names 234 honestly. See marketing/guides/TODO-250-URL.md in the studio repo.
-    cta=dict(md=_d["cta_md"], url="https://cloudninepaperstudio.etsy.com/uk/listing/4624391368/uk-self-assessment-tax-return-tracker"),
+    checked="28/12/2026",
+    cta=dict(md=_d["cta_md"], url="https://cloudninepaperstudio.etsy.com/uk/listing/4646661200/mileage-tracker-spreadsheet-uk-business"),
     scripts=["mileage.js"],
 )

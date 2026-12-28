@@ -4,6 +4,10 @@
 - Meta description · Set your No Spend January rules, allow essentials, track exceptions and use a fictional weekly example to plan a review.
 
 Keep essentials and commitments such as rent, groceries and work travel outside your No Spend January challenge. The spending you choose to pause, such as takeaway coffees or impulse buys, counts towards it. Decide on exceptions before you start, and log any purchases in scope so you can see what happened.
+### Day 1 · Friday 1 January 2027
+
+Write down one type of spending you want to pause, what counts as an essential and any exceptions. Use those rules for the day. In the evening, log anything you bought in that category and tick 1 January in the tracker if you kept to your rules.
+
 ### Pick rules you can use on a normal day
 
 1. **Choose a few categories.** Give your challenge a clear scope, such as takeaway coffees and impulse buys. Write what you want to pause and why. If the aim is to spot habits, recording when and where you usually buy something gives you more to work with than a tally alone.
